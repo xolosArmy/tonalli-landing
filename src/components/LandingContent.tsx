@@ -1,8 +1,7 @@
 import LanguageToggle from "@/components/LanguageToggle";
 import type { Language, LocaleCopy } from "@/lib/copy";
 
-const BRAND_LOGO =
-  "https://raw.githubusercontent.com/xolosArmy/RMZWallet/main/src/assets/brand/tonalli-wallet-logo-official.webp";
+const BRAND_LOGO = "/tonalli-wallet-logo-official.webp";
 
 export default function LandingContent({
   strings,
