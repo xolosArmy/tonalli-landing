@@ -12,18 +12,20 @@ export default function LanguageToggle({
   const pathname = usePathname();
 
   const redirectedPathName = (locale: string) => {
-    if (!pathname) return "/";
+    if (!pathname) return `/${locale}`;
     const segments = pathname.split("/");
     segments[1] = locale;
     return segments.join("/");
   };
 
   return (
-    <div className="inline-flex items-center rounded-full border border-border/60 bg-card/40 p-1 text-[11px] font-medium uppercase tracking-[0.2em] text-ash">
+    <div className="inline-flex items-center rounded-lg border border-line bg-xolo/70 p-1 text-[10px] font-semibold uppercase tracking-[0.16em] text-ash">
       <Link
         href={redirectedPathName("es")}
-        className={`rounded-full px-3 py-1 transition ${
-          currentLang === "es" ? "bg-bone text-obsidian" : "hover:text-bone"
+        className={`rounded-md px-2.5 py-1.5 transition ${
+          currentLang === "es"
+            ? "bg-copal text-obsidian"
+            : "hover:text-copal"
         }`}
         aria-pressed={currentLang === "es"}
       >
@@ -31,8 +33,10 @@ export default function LanguageToggle({
       </Link>
       <Link
         href={redirectedPathName("en")}
-        className={`rounded-full px-3 py-1 transition ${
-          currentLang === "en" ? "bg-bone text-obsidian" : "hover:text-bone"
+        className={`rounded-md px-2.5 py-1.5 transition ${
+          currentLang === "en"
+            ? "bg-copal text-obsidian"
+            : "hover:text-copal"
         }`}
         aria-pressed={currentLang === "en"}
       >

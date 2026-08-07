@@ -1,30 +1,23 @@
 @import "tailwindcss";
 
 @theme {
-  --color-obsidian: rgb(var(--obsidian));
-  --color-bone: rgb(var(--bone));
-  --color-ash: rgb(var(--ash));
-  --color-ember: rgb(var(--ember));
-  --color-jade: rgb(var(--jade));
-  --color-gold: rgb(var(--gold));
-  --color-card: rgb(var(--card));
-  --color-border: rgb(var(--border));
+  --color-obsidian: #0a0a0a;
+  --color-xolo: #171817;
+  --color-gold: #c99e44;
+  --color-gold-dark: #9e7420;
+  --color-solar: #d4b883;
+  --color-turquoise: #2db4ad;
+  --color-turquoise-dark: #157d78;
+  --color-copal: #f9f8f6;
+  --color-ash: #6f7376;
+  --color-line: #2b2c2b;
 
-  --shadow-soft: 0 10px 30px rgba(0, 0, 0, 0.25);
+  --font-display: var(--font-space-grotesk), system-ui, sans-serif;
+  --font-sans: var(--font-inter), system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains-mono), ui-monospace, monospace;
 
   --animate-fade-up: fade-up 700ms ease-out both;
-  --animate-fade-in: fade-in 600ms ease-out both;
-}
-
-:root {
-  --obsidian: 11 15 20;
-  --bone: 243 239 231;
-  --ash: 154 164 178;
-  --ember: 228 87 46;
-  --jade: 21 163 125;
-  --gold: 200 164 93;
-  --card: 16 24 38;
-  --border: 29 42 58;
+  --animate-fade-in: fade-in 900ms ease-out both;
 }
 
 * {
@@ -33,38 +26,158 @@
 
 html {
   scroll-behavior: smooth;
+  background: #0a0a0a;
 }
 
 body {
   margin: 0;
-  background: rgb(var(--obsidian));
-  color: rgb(var(--bone));
+  background: #0a0a0a;
+  color: #f9f8f6;
   font-family: var(--font-inter), system-ui, sans-serif;
+  text-rendering: optimizeLegibility;
+}
+
+a {
+  text-decoration: none;
+}
+
+::selection {
+  background: rgba(45, 180, 173, 0.28);
+  color: #f9f8f6;
+}
+
+.eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  line-height: 1.5;
+  text-transform: uppercase;
+  color: #c99e44;
+}
+
+.eyebrow::before {
+  content: "";
+  display: block;
+  width: 1.75rem;
+  height: 1px;
+  background: currentColor;
+}
+
+.solar-field {
+  position: absolute;
+  top: 4%;
+  right: -15%;
+  width: 48rem;
+  height: 48rem;
+  border-radius: 9999px;
+  background:
+    radial-gradient(circle, rgba(201, 158, 68, 0.12) 0%, rgba(201, 158, 68, 0.04) 33%, transparent 68%);
+  pointer-events: none;
+}
+
+.grid-pattern {
+  position: absolute;
+  inset: 0;
+  opacity: 0.12;
+  pointer-events: none;
+  background-image:
+    linear-gradient(rgba(249, 248, 246, 0.06) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(249, 248, 246, 0.06) 1px, transparent 1px);
+  background-size: 64px 64px;
+  mask-image: linear-gradient(to bottom, black, transparent 82%);
+}
+
+.brand-orbit {
+  position: absolute;
+  inset: -2rem;
+  border: 1px solid rgba(201, 158, 68, 0.12);
+  border-radius: 9999px;
+  pointer-events: none;
+}
+
+.brand-orbit::before,
+.brand-orbit::after {
+  content: "";
+  position: absolute;
+  inset: 12%;
+  border: 1px solid rgba(45, 180, 173, 0.09);
+  border-radius: inherit;
+}
+
+.brand-orbit::after {
+  inset: 26%;
+  border-color: rgba(201, 158, 68, 0.1);
+}
+
+.orbit-node {
+  position: absolute;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #2db4ad;
+  box-shadow: 0 0 18px rgba(45, 180, 173, 0.45);
+}
+
+.orbit-node-a {
+  left: 11%;
+  top: 28%;
+}
+
+.orbit-node-b {
+  right: 9%;
+  top: 54%;
+  background: #c99e44;
+  box-shadow: 0 0 18px rgba(201, 158, 68, 0.4);
+}
+
+.orbit-node-c {
+  bottom: 12%;
+  left: 39%;
 }
 
 @keyframes fade-up {
-  0% {
+  from {
     opacity: 0;
-    transform: translateY(14px);
+    transform: translateY(16px);
   }
-  100% {
+  to {
     opacity: 1;
     transform: translateY(0);
   }
 }
 
 @keyframes fade-in {
-  0% {
+  from {
     opacity: 0;
   }
-  100% {
+  to {
     opacity: 1;
   }
 }
 
+@media (max-width: 640px) {
+  .grid-pattern {
+    background-size: 44px 44px;
+  }
+
+  .brand-orbit {
+    inset: -1rem;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
-  .animate-fade-up,
-  .animate-fade-in {
-    animation: none !important;
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
   }
 }
